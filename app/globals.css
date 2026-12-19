@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+  }
+  ::selection {
+    @apply bg-gold-light text-emerald-deep;
+  }
+}
+
+@layer components {
+  /* Chhota uppercase label, jaise "NEW ARRIVALS" */
+  .eyebrow {
+    @apply font-sans text-[11px] uppercase tracking-luxe text-gold-dark;
+  }
+
+  /* Heading style */
+  .display {
+    @apply font-serif font-light tracking-tight text-emerald-deep;
+  }
+
+  /* Patli gold line, beech mein diamond */
+  .gold-rule {
+    @apply relative mx-auto h-px w-24 bg-gold;
+  }
+  .gold-rule::after {
+    content: "";
+    @apply absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-gold;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center px-9 py-4 text-[11px] uppercase tracking-luxe transition-all duration-500;
+  }
+  .btn-green {
+    @apply btn bg-emerald-deep text-ivory hover:bg-emerald;
+  }
+  .btn-gold {
+    @apply btn border border-gold bg-transparent text-emerald-deep hover:bg-gold hover:text-ivory;
+  }
+  .btn-light {
+    @apply btn border border-gold-light text-gold-light hover:bg-gold-light hover:text-emerald-deep;
+  }
+
+  /* Nav link ke neeche gold line animate hoti hai */
+  .nav-link {
+    @apply relative text-[11px] uppercase tracking-luxe text-emerald-deep transition-colors hover:text-gold-dark;
+  }
+  .nav-link::after {
+    content: "";
+    @apply absolute -bottom-1.5 left-0 h-px w-0 bg-gold transition-all duration-500;
+  }
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+
+  /* Gold shimmer wala logo text */
+  .logo-gold {
+    background: linear-gradient(
+      100deg,
+      #8a6f35 0%,
+      #d9c48f 35%,
+      #b8995a 55%,
+      #8a6f35 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Image ke upar patla gold frame */
+  .gold-frame {
+    @apply relative;
+  }
+  .gold-frame::before {
+    content: "";
+    @apply pointer-events-none absolute inset-3 z-10 border border-gold-light/70 transition-all duration-700;
+  }
+  .group:hover .gold-frame::before {
+    @apply inset-2 border-gold;
+  }
+
+  .prose-aumm p {
+    @apply mb-4 text-sm leading-7 text-ink/75;
+  }
+  .prose-aumm ul {
+    @apply mb-4 list-disc pl-5 text-sm leading-7 text-ink/75;
+  }
+  .prose-aumm strong {
+    @apply font-medium text-emerald-deep;
+  }
+}
