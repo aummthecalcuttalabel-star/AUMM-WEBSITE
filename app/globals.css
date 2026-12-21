@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -12,20 +21,20 @@
   ::selection {
     @apply bg-gold-light text-emerald-deep;
   }
+  :focus-visible {
+    @apply outline outline-1 outline-offset-2 outline-gold;
+  }
 }
 
 @layer components {
-  /* Chhota uppercase label, jaise "NEW ARRIVALS" */
   .eyebrow {
     @apply font-sans text-[11px] uppercase tracking-luxe text-gold-dark;
   }
 
-  /* Heading style */
   .display {
     @apply font-serif font-light tracking-tight text-emerald-deep;
   }
 
-  /* Patli gold line, beech mein diamond */
   .gold-rule {
     @apply relative mx-auto h-px w-24 bg-gold;
   }
@@ -35,7 +44,7 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center px-9 py-4 text-[11px] uppercase tracking-luxe transition-all duration-500;
+    @apply inline-flex items-center justify-center gap-2 px-9 py-4 text-[11px] uppercase tracking-luxe transition-all duration-500;
   }
   .btn-green {
     @apply btn bg-emerald-deep text-ivory hover:bg-emerald;
@@ -44,10 +53,9 @@
     @apply btn border border-gold bg-transparent text-emerald-deep hover:bg-gold hover:text-ivory;
   }
   .btn-light {
-    @apply btn border border-gold-light text-gold-light hover:bg-gold-light hover:text-emerald-deep;
+    @apply btn border border-gold bg-transparent text-gold-light hover:bg-gold hover:text-emerald-deep;
   }
 
-  /* Nav link ke neeche gold line animate hoti hai */
   .nav-link {
     @apply relative text-[11px] uppercase tracking-luxe text-emerald-deep transition-colors hover:text-gold-dark;
   }
@@ -55,19 +63,23 @@
     content: "";
     @apply absolute -bottom-1.5 left-0 h-px w-0 bg-gold transition-all duration-500;
   }
-  .nav-link:hover::after {
+  .nav-link:hover::after,
+  .nav-link-active::after {
     @apply w-full;
   }
+  .nav-link-active {
+    @apply text-gold-dark;
+  }
+  .img-in {
+    animation: imgIn 0.7s ease both;
+  }
 
-  /* Gold shimmer wala logo text */
+  .icon-btn {
+    @apply relative inline-flex h-9 w-9 items-center justify-center text-emerald-deep transition-colors hover:text-gold-dark;
+  }
+
   .logo-gold {
-    background: linear-gradient(
-      100deg,
-      #8a6f35 0%,
-      #d9c48f 35%,
-      #b8995a 55%,
-      #8a6f35 100%
-    );
+    background: linear-gradient(100deg, #86703f 0%, #cdb77f 40%, #b49a62 60%, #86703f 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -79,7 +91,7 @@
   }
   .gold-frame::before {
     content: "";
-    @apply pointer-events-none absolute inset-3 z-10 border border-gold-light/70 transition-all duration-700;
+    @apply pointer-events-none absolute inset-3 z-10 border border-gold-light/60 transition-all duration-700;
   }
   .group:hover .gold-frame::before {
     @apply inset-2 border-gold;
@@ -91,7 +103,198 @@
   .prose-aumm ul {
     @apply mb-4 list-disc pl-5 text-sm leading-7 text-ink/75;
   }
+  .prose-aumm ol {
+    @apply mb-4 list-decimal pl-5 text-sm leading-7 text-ink/75;
+  }
   .prose-aumm strong {
     @apply font-medium text-emerald-deep;
+  }
+  .prose-aumm h2,
+  .prose-aumm h3 {
+    @apply mb-3 mt-6 font-serif text-xl text-emerald-deep;
+  }
+  .prose-aumm a {
+    @apply text-gold-dark underline;
+  }
+
+  /* Gold lattice texture (dark green sections ke liye) */
+  .pattern-lattice {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23B49A62' stroke-opacity='.16' stroke-width='1'%3E%3Cpath d='M28 4l24 24-24 24L4 28z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+
+  /* ---------- Inner-page design system ---------- */
+
+  /* Underline-style form field (Contact, Order note) */
+  .field {
+    @apply w-full rounded-none border-0 border-b border-gold-light bg-transparent px-0 py-3 text-sm text-emerald-deep transition-colors duration-500 placeholder:text-ink/40 focus:border-gold focus:outline-none;
+  }
+  .field-label {
+    @apply block text-[10px] uppercase tracking-luxe text-emerald/80;
+  }
+
+  /* Filter / collection chips */
+  .chip {
+    @apply inline-flex items-center whitespace-nowrap border border-gold-light px-5 py-2.5 text-[10px] uppercase tracking-luxe text-emerald-deep transition-colors duration-500 hover:border-gold hover:text-gold-dark;
+  }
+  .chip-active {
+    @apply border-emerald-deep bg-emerald-deep text-ivory hover:border-emerald-deep hover:text-ivory;
+  }
+
+  /* Underlined text link with gold sweep */
+  .link-gold {
+    @apply relative inline-block pb-1 text-[11px] uppercase tracking-luxe text-emerald-deep transition-colors duration-500 hover:text-gold-dark;
+  }
+  .link-gold::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-px w-full origin-left bg-gold transition-transform duration-500;
+  }
+  .link-gold:hover::after {
+    transform: scaleX(0.4);
+  }
+
+  /* Accordion (native <details>, JS ki zarurat nahi) */
+  .acc {
+    @apply border-b border-gold-light/60;
+  }
+  .acc:first-of-type {
+    @apply border-t;
+  }
+  .acc > summary {
+    @apply flex cursor-pointer list-none items-center justify-between py-5 text-[11px] uppercase tracking-luxe text-emerald-deep transition-colors duration-500 hover:text-gold-dark;
+  }
+  .acc > summary::-webkit-details-marker {
+    display: none;
+  }
+  .acc > summary .acc-icon {
+    @apply relative h-3 w-3 shrink-0;
+  }
+  .acc > summary .acc-icon::before,
+  .acc > summary .acc-icon::after {
+    content: "";
+    @apply absolute left-0 top-1/2 h-px w-full bg-gold transition-transform duration-500;
+  }
+  .acc > summary .acc-icon::after {
+    transform: rotate(90deg);
+  }
+  .acc[open] > summary .acc-icon::after {
+    transform: rotate(0deg);
+  }
+  .acc-body {
+    @apply pb-7;
+    animation: accOpen 0.5s ease both;
+  }
+
+  /* Subtle lift for cards / panels */
+  .lift {
+    @apply transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_18px_40px_-22px_rgba(16,47,39,0.35)];
+  }
+
+  /* Policy typography (Shopify policy HTML ke liye) */
+  .prose-policy {
+    @apply text-[15px] font-light leading-8 text-ink/75;
+  }
+  .prose-policy p {
+    @apply mb-5;
+  }
+  .prose-policy h1,
+  .prose-policy h2 {
+    @apply mb-4 mt-12 scroll-mt-32 border-t border-gold-light/60 pt-10 font-serif text-3xl font-normal text-emerald-deep first:mt-0 first:border-0 first:pt-0;
+  }
+  .prose-policy h3,
+  .prose-policy h4 {
+    @apply mb-3 mt-8 scroll-mt-32 font-serif text-xl font-medium text-emerald-deep;
+  }
+  .prose-policy h2 + h3 {
+    @apply mt-6;
+  }
+  .prose-policy ul {
+    @apply mb-5 list-disc space-y-2 pl-6 marker:text-gold;
+  }
+  .prose-policy ol {
+    @apply mb-5 list-decimal space-y-2 pl-6 marker:text-gold-dark;
+  }
+  .prose-policy strong {
+    @apply font-medium text-emerald-deep;
+  }
+  .prose-policy a {
+    @apply text-gold-dark underline decoration-gold-light underline-offset-4 transition-colors hover:text-emerald-deep;
+  }
+  .prose-policy table {
+    @apply mb-6 w-full border-collapse text-sm;
+  }
+  .prose-policy th,
+  .prose-policy td {
+    @apply border border-gold-light/60 px-3 py-2 text-left;
+  }
+
+  /* Scroll pe fade-in (Reveal component) */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Hero text page load pe */
+  .fade-up {
+    animation: fadeUp 1.1s ease both;
+  }
+  .fade-up-2 {
+    animation: fadeUp 1.1s ease 0.25s both;
+  }
+  .fade-up-3 {
+    animation: fadeUp 1.1s ease 0.5s both;
+  }
+}
+
+@keyframes imgIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes accOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .fade-up,
+  .fade-up-2,
+  .fade-up-3,
+  .acc-body,
+  .img-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
   }
 }

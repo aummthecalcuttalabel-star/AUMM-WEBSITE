@@ -1,10 +1,24 @@
-// Jab Shopify me image na ho, tab ye elegant placeholder dikhta hai.
-export default function Placeholder({ className = "" }: { className?: string }) {
+// Jab photo na ho, tab ye elegant placeholder dikhta hai (forest + gold, brand ke hisaab se).
+export default function Placeholder({
+  className = "",
+  dark = false,
+}: {
+  className?: string;
+  dark?: boolean;
+}) {
   return (
     <div
-      className={`flex items-center justify-center bg-gradient-to-br from-pearl via-ivory to-gold-light/40 ${className}`}
+      className={`pattern-lattice flex items-center justify-center ${
+        dark
+          ? "bg-emerald-deep"
+          : "bg-gradient-to-br from-pearl via-ivory to-pearl"
+      } ${className}`}
     >
-      <span className="logo-gold font-serif text-3xl font-light tracking-[0.5em]">
+      <span
+        className={`font-serif text-3xl font-light tracking-[0.5em] ${
+          dark ? "text-gold/70" : "text-gold/80"
+        }`}
+      >
         AUMM
       </span>
     </div>

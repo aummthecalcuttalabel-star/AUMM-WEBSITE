@@ -3,10 +3,12 @@ import { Cormorant_Garamond, Jost } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { siteUrl } from "@/lib/site-config";
 
 const serif = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
   variable: "--font-serif",
 });
 
@@ -16,8 +18,6 @@ const sans = Jost({
   variable: "--font-sans",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aummlanel.in";
-
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | AUMM",
   },
   description:
-    "AUMM, The Calcutta Label. Co-ord sets, indo-western and festive wear, crafted with heritage embroidery.",
+    "AUMM, The Calcutta Label. Timeless Indian craftsmanship, designed for the modern woman.",
   openGraph: {
     title: "AUMM | The Calcutta Label",
     description: "A new expression of elegance.",
@@ -40,9 +40,16 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
-      <body>
-        <div className="bg-emerald-deep py-2.5 text-center text-[10px] uppercase tracking-luxe text-gold-light">
-          Complimentary shipping across India
+      <body id="top">
+        {/* JS band ho to bhi content dikhe */}
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+
+        <div className="flex items-center justify-center gap-4 bg-emerald-deep px-4 py-2.5 text-center text-[10px] uppercase tracking-luxe text-gold-light">
+          <span className="hidden h-px w-14 bg-gold/60 sm:block" />
+          <span>Complimentary shipping across India</span>
+          <span className="hidden h-px w-14 bg-gold/60 sm:block" />
         </div>
         <Header />
         <main>{children}</main>

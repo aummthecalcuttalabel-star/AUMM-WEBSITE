@@ -1,42 +1,48 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Img } from "@/lib/shopify";
-import Placeholder from "./Placeholder";
 
-export default function Hero({ image }: { image: Img | null }) {
+export default function Hero({ src, alt }: { src: string | null; alt: string }) {
   return (
-    <section className="mx-auto max-w-7xl px-5 pt-8 md:px-10 md:pt-12">
-      <div className="grid items-stretch gap-0 border border-gold-light/70 bg-pearl md:grid-cols-12">
-        <div className="flex flex-col items-center justify-center px-8 py-16 text-center md:col-span-5 md:py-24">
-          <p className="eyebrow">The Calcutta Label</p>
-          <h1 className="display mt-6 text-5xl leading-[1.1] md:text-6xl lg:text-7xl">
-            A New Expression
-            <br />
-            <em className="font-light italic text-gold-dark">of Elegance</em>
-          </h1>
-          <div className="gold-rule my-8" />
-          <p className="max-w-xs text-sm font-light leading-7 text-ink/65">
-            Heritage embroidery, reimagined in silhouettes made for the
-            modern celebration.
-          </p>
-          <Link href="/collections" className="btn-green mt-10">
-            Discover the Collection
-          </Link>
-        </div>
+    <section className="relative isolate overflow-hidden bg-emerald-deep">
+      <div className="relative min-h-[600px] md:min-h-[680px]">
+        {src ? (
+          <Image
+            src={src}
+            alt={alt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[65%_20%]"
+          />
+        ) : (
+          <div className="pattern-lattice absolute inset-0 bg-gradient-to-br from-emerald-deep via-emerald to-emerald-deep">
+            <span className="absolute bottom-6 right-8 font-serif text-[9rem] font-light leading-none tracking-[0.2em] text-gold/10 md:text-[16rem]">
+              AUMM
+            </span>
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-emerald-deep/90 via-emerald-deep/40 to-emerald-deep/10 md:bg-gradient-to-r md:from-emerald-deep/85 md:via-emerald-deep/35 md:to-transparent" />
 
-        <div className="gold-frame relative min-h-[460px] md:col-span-7 md:min-h-[680px]">
-          {image ? (
-            <Image
-              src={image.url}
-              alt={image.altText ?? "AUMM collection"}
-              fill
-              priority
-              sizes="(min-width: 768px) 58vw, 100vw"
-              className="object-cover"
-            />
-          ) : (
-            <Placeholder className="absolute inset-0" />
-          )}
+        <div className="relative z-10 mx-auto flex min-h-[600px] max-w-7xl items-end px-6 pb-16 md:min-h-[680px] md:items-center md:px-10 md:pb-0">
+          <div className="max-w-lg">
+            <p className="fade-up flex items-center gap-4 text-[11px] uppercase tracking-luxe text-gold-light">
+              <span className="h-px w-10 bg-gold" />
+              The Calcutta Label
+            </p>
+            <h1 className="fade-up-2 mt-6 font-serif text-5xl font-light leading-[1.08] text-ivory md:text-7xl">
+              A New Expression
+              <br />
+              <em className="italic text-gold-light">of Elegance</em>
+            </h1>
+            <p className="fade-up-2 mt-6 max-w-sm font-serif text-lg font-light leading-8 text-ivory/90 md:text-xl">
+              Timeless Indian craftsmanship, designed for the modern woman.
+            </p>
+            <div className="fade-up-3 mt-9">
+              <Link href="/collections" className="btn-light">
+                Explore the Collection
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>

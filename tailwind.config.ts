@@ -1,5 +1,8 @@
 import type { Config } from "tailwindcss";
 
+// AUMM brand palette:
+//   Forest Green #102F27 | Ivory #F7F5ED | Antique Gold #B49A62 | Warm Beige #E8E2D5
+// gold.light / gold.dark sirf gold ke halke-gahre shade hain (text contrast ke liye).
 const config: Config = {
   content: [
     "./app/**/*.{ts,tsx}",
@@ -9,18 +12,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ivory: "#FBF9F4",
-        pearl: "#F3EFE6",
+        ivory: "#F7F5ED",
+        pearl: "#E8E2D5",
         ink: "#1C1B18",
         gold: {
-          light: "#E3D2A1",
-          DEFAULT: "#B8995A",
-          dark: "#8A6F35",
+          light: "#D9CBA5",
+          DEFAULT: "#B49A62",
+          dark: "#86703F",
         },
         emerald: {
-          soft: "#E6EEE9",
-          DEFAULT: "#24473A",
-          deep: "#14302A",
+          soft: "#E8E2D5",
+          DEFAULT: "#1B4538",
+          deep: "#102F27",
         },
       },
       fontFamily: {

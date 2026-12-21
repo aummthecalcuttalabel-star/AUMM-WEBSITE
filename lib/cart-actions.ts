@@ -2,11 +2,14 @@
 
 import { cookies } from "next/headers";
 import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
 import {
   addToCartLines,
   createCart,
+  getCart,
   removeCartLine,
   updateCartLine,
+  updateCartNote,
 } from "./shopify";
 
 const COOKIE = "cartId";
@@ -51,4 +54,19 @@ export async function removeLine(lineId: string) {
   if (!cartId) return;
   await removeCartLine(cartId, lineId);
   revalidatePath("/", "layout");
+}
+
+// /checkout page ka button: order note (agar likha ho) Shopify cart me save karke
+// customer ko Shopify ke secure hosted checkout pe bhej deta hai.
+export async function continueToCheckout(formData: FormData) {
+  const cartId = cookies().get(COOKIE)?.value;
+  if (!cartId) redirect("/cart");
+
+  const note = String(formData.get("note") ?? "").trim().slice(0, 500);
+  let cart = null;
+  if (note) cart = await updateCartNote(cartId, note);
+  if (!cart) cart = await getCart(cartId);
+  if (!cart || cart.totalQuantity === 0) redirect("/cart");
+
+  redirect(cart.checkoutUrl);
 }

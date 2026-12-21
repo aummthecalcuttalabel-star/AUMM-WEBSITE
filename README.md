@@ -2,21 +2,68 @@
 
 Next.js 14 (App Router) + Tailwind CSS. Shopify Storefront API se connected. Vercel pe deploy karne ke liye ready.
 
-Shopify me: products, collections, inventory, orders, payments, checkout.
-Is code me: poora design, pages aur cart.
+Shopify me: products, collections, inventory, orders, payments, checkout, policies.
+Is code me: poora design, pages, cart, wishlist, quick view, search.
 
-## 1. Shopify me token banao
+## Brand colours
 
-1. Shopify Admin → Settings → Apps and sales channels → Develop apps
-2. Create an app → Configure Storefront API scopes me ye tick karo:
-   - unauthenticated_read_product_listings
-   - unauthenticated_read_product_inventory
-   - unauthenticated_read_product_tags
-   - unauthenticated_write_checkouts
-   - unauthenticated_read_checkouts
-3. Install app → API credentials se **Storefront API access token** copy karo
+Forest Green `#102F27` · Ivory `#F7F5ED` · Antique Gold `#B49A62` · Warm Beige `#E8E2D5`
+(`tailwind.config.ts` me)
 
-## 2. Local chalao
+## Homepage sections
+
+1. Announcement bar
+2. Navigation (New Arrivals, Collections, AUMM logo, Our Story, Contact + Search, Account, Wishlist, Bag)
+3. Hero
+4. Brand highlights
+5. Explore the Collection (Shopify collections se)
+6. New Arrivals (Shopify products se: price, colour swatches, wishlist, Quick View, Add to Bag)
+7. The Art of Timeless Craft (story)
+8. Craftsmanship highlights
+9. Philosophy
+10. Lookbook gallery
+11. Newsletter
+12. Footer (Explore, Care, Legal, social icons)
+
+## Inner pages (sab ek design system pe)
+
+New Arrivals · Collections · har Collection page · Product page · Our Story · Contact · Bag · Checkout · Privacy Policy · Terms & Conditions · Shipping & Returns (+ Search, Wishlist, 404).
+Sabme same header, footer, colours, fonts, `PageHero` / `PageTitle` / `Breadcrumbs` components.
+
+- **Product page**: Shopify ki asli photos (variant ki photo colour badalne pe dikhti hai), price, Size/Colour, sold-out combos cut dikhte hain, Product Details, Care Instructions, "You May Also Like" (Shopify recommendations).
+  Care Instructions ke liye Shopify me product metafield `custom.care_instructions` banao (Storefront API access on). Khali ho to accordion nahi dikhta.
+- **Checkout**: `/checkout` sirf review + order note dikhata hai aur **Shopify ke hosted checkout** pe bhejta hai (`cart.checkoutUrl`). Payment/address Shopify pe hi hote hain.
+  Checkout page ka rang/logo/font Shopify Admin > Settings > Checkout > Customize se set hota hai (Forest Green `#102F27`, Ivory `#F7F5ED`, Gold `#B49A62`, fonts Cormorant Garamond / Jost).
+- **Policies**: text Shopify Admin > Settings > Policies se aata hai. `/policies/shipping-returns` = Shipping policy + Refund policy ek page par. Policy khali ho to "available shortly" dikhta hai.
+- **Contact form**: message Shopify ke apne `/contact` form se store email pe aata hai (newsletter jaisa). Password page on ho ya captcha aaye to fail ho sakta hai, tab email/WhatsApp fallback dikhta hai. Email/WhatsApp `.env` se.
+- **Banner photos**: `public/images/` me `hero-new-arrivals.jpg`, `hero-collections.jpg`, `hero-story.jpg`, `hero-contact.jpg` rakho. Na ho to Shopify ke product/collection ki photo ya green placeholder.
+
+## 1. Shopify me kya setup karo
+
+**Token:** Shopify Admin → Headless channel → Storefront API → **Public access token**.
+
+**Collections:** homepage ke 4 cards ke liye ye handles banao (jo nahi milenge unki jagah baaki collections aa jayengi):
+`festive-edit`, `the-saree-collection`, `the-anarkali-edit`, `signature-embroidery`
+Har collection me ek image lagao, aur **Headless** channel pe publish karo.
+
+**Products:** kam se kam 2 photos, price, Size/Colour options. Colour option ka naam `Color` ya `Colour` rakho tabhi swatches dikhenge. **Headless** channel pe publish karo.
+
+**Policies:** Settings → Policies me Privacy Policy aur Terms of Service likho. Footer ke links wahi text dikhate hain.
+
+## 2. Photos lagao (hero, heritage, craft, gallery)
+
+`public/images/` folder me photos is naam se rakho (jpg/png/webp):
+
+| File | Kahan dikhegi |
+| --- | --- |
+| `hero.jpg` | Homepage ki badi banner |
+| `heritage.jpg` | "Art of Timeless Craft" ki Calcutta photo |
+| `craft.jpg` | Embroidery close-up (heritage photo ke upar chhoti) |
+| `gallery-1.jpg` … `gallery-6.jpg` | Lookbook gallery |
+
+Phir GitHub pe push karo, Vercel apne aap deploy kar dega. Photo na ho to placeholder dikhta hai.
+
+## 3. Local chalao
 
 ```bash
 npm install
@@ -24,39 +71,38 @@ cp .env.example .env.local   # aur apni values bharo
 npm run dev
 ```
 
-http://localhost:3000 pe khulega.
+## 4. Vercel pe deploy
 
-## 3. Vercel pe deploy
+Environment Variables:
 
-1. Code GitHub pe push karo
-2. Vercel me "Add New Project" → repo select karo
-3. Environment Variables me ye teen daalo:
-   - `SHOPIFY_STORE_DOMAIN` (xxxx.myshopify.com)
-   - `SHOPIFY_STOREFRONT_ACCESS_TOKEN`
-   - `NEXT_PUBLIC_SITE_URL` (https://aummlanel.in)
-4. Deploy
+| Name | Value |
+| --- | --- |
+| `SHOPIFY_STORE_DOMAIN` | `tseizu-tk.myshopify.com` |
+| `SHOPIFY_STOREFRONT_ACCESS_TOKEN` | Public access token |
+| `NEXT_PUBLIC_SITE_URL` | `https://aummlabel.in` |
+| `NEXT_PUBLIC_INSTAGRAM_URL` | (optional) |
+| `NEXT_PUBLIC_FACEBOOK_URL` | (optional) |
+| `NEXT_PUBLIC_PINTEREST_URL` | (optional) |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | (optional, Contact page pe dikhega) |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | (optional, country code ke saath, jaise 919XXXXXXXXX) |
 
-## 4. Domain jodo
+Variables badalne ke baad Redeploy karo.
 
-Vercel project → Settings → Domains → `aummlanel.in` add karo. Vercel jo DNS records dega (A record / CNAME), wo apne domain provider me daal do.
-
-## Shopify me ye setup rakho
-
-- Collections banao (jaise Co-ord Sets, Indo-Western) aur har collection me ek image lagao. Homepage ka "Explore the Collection" aur hero image wahin se aate hain.
-- Har product me kam se kam 2 images rakho (doosri image hover pe dikhti hai).
-- Products ko "Online Store" ke saath **Headless / Storefront API** wale sales channel pe available rakho.
-
-## Customise karna
+## 5. Customise
 
 | Kya badalna hai | Kahan |
 | --- | --- |
-| Colors | `tailwind.config.ts` (gold, emerald, ivory) |
+| Colours | `tailwind.config.ts` |
 | Fonts | `app/layout.tsx` |
 | Homepage sections | `app/page.tsx` |
 | Hero text | `components/Hero.tsx` |
-| Our Story / Contact text | `app/our-story/page.tsx`, `app/contact/page.tsx` |
+| Featured collection handles | `app/page.tsx` (`FEATURED_HANDLES`) |
 | Menu links | `components/Header.tsx` (`NAV`) |
+| Our Story text | `app/our-story/page.tsx` |
 
-## Note
+## Dhyan rakho
 
-Checkout Shopify ke secure hosted checkout pe hota hai. Customer "Proceed to Checkout" dabate hi wahan jata hai, payment ka koi code aapko nahi likhna.
+- **Checkout** Shopify ke secure hosted checkout pe hota hai.
+- **Account** icon Shopify ke customer account page (`/account`) pe le jata hai.
+- **Wishlist** customer ke browser me save hoti hai (login ki zarurat nahi).
+- **Newsletter** emails Shopify Customers me `newsletter` tag ke saath aati hain. Store par password page on ho to ye kaam nahi karega, store launch hone ke baad ek baar test karo.
